@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KDiser.xyz — Fast File Sharing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+
+    <main class="shell">
+      <header class="topbar glass">
+        <div>
+          <p class="badge">KDiser.xyz</p>
+          <h1>Share files in seconds.</h1>
+        </div>
+        <a class="discord-link" href="https://discord.com/invite/kdiser" target="_blank" rel="noreferrer">
+          Join Discord
+        </a>
+      </header>
+
+      <section class="upload-card glass" aria-label="File upload panel">
+        <label id="dropzone" class="dropzone" for="fileInput">
+          <input id="fileInput" type="file" multiple />
+          <div class="icon">⇪</div>
+          <h2>Drag & drop files</h2>
+          <p>or click to select from your device</p>
+          <span class="hint">Max per file: 2 GB</span>
+        </label>
+
+        <div class="quick-help">
+          <p><strong>How to use:</strong> Add files → wait for upload → copy your share link.</p>
+          <p id="queueCount">No files queued yet.</p>
+        </div>
+
+        <div class="actions">
+          <button id="chooseBtn" type="button">Choose files</button>
+          <button id="clearBtn" type="button" class="secondary">Clear queue</button>
+        </div>
+
+        <div id="shareBox" class="share-box" hidden>
+          <p>Your share link is ready:</p>
+          <div class="share-row">
+            <input id="shareLink" type="text" readonly />
+            <button id="copyBtn" type="button">Copy link</button>
+          </div>
+        </div>
+
+        <ul id="uploadList" class="upload-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="uploadItemTemplate">
+      <li class="upload-item">
+        <div class="meta">
+          <p class="filename"></p>
+          <p class="size"></p>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar"></div>
+        </div>
+        <p class="status">Queued</p>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
